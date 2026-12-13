@@ -1,0 +1,3 @@
+import Image from 'next/image';import { notFound } from 'next/navigation';import { getProduct } from '@/lib/catalog';import { ProductDetail } from '@/components/product-detail';
+export const dynamic='force-dynamic';
+export default async function ProductPage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const product=await getProduct(slug);if(!product)notFound();return <main className="shell" style={{padding:'42px 0'}}><div className="story" style={{padding:0,gridTemplateColumns:'1fr 1fr'}}><div className="story-image" style={{height:640}}><Image src={product.imageUrl} alt={product.name} width={900} height={1100} unoptimized style={{width:'100%',height:'100%',objectFit:'cover'}}/></div><ProductDetail product={product}/></div></main>}
