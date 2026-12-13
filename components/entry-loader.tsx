@@ -6,7 +6,7 @@ export function EntryLoader({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setReady(true), 1350);
+    const timer = window.setTimeout(() => setReady(true), 4000);
     return () => window.clearTimeout(timer);
   }, []);
 
