@@ -1,0 +1,6 @@
+{
+  "name": "Urban Collection",
+  "description": "Contemporary streetwear and tailored essentials for teens and men from Pehowa and Karnal, Haryana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
