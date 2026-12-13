@@ -1,0 +1,3 @@
+import { redirect } from 'next/navigation';import { getCurrentUser } from '@/lib/session';import { CustomerDashboard } from '@/components/customer-dashboard';
+export const dynamic='force-dynamic';
+export default async function AccountPage(){const current=await getCurrentUser();if(!current)redirect('/sign-in?redirectTo=/account');return <main className="shell"><div className="page-title"><span className="eyebrow">Your space</span><h1>Welcome back, {current.profile.name.split(' ')[0]}.</h1><p>Your orders, delivery updates and account details — all in one place.</p></div><CustomerDashboard user={{name:current.profile.name,email:current.profile.email}}/></main>}

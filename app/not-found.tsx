@@ -1,0 +1,1 @@
+import Link from 'next/link';export default function NotFound(){return <main className="shell"><div className="empty" style={{margin:'90px 0'}}><h3>That piece is out of rotation.</h3><p>The page you’re looking for may have moved.</p><Link className="button" href="/shop">Back to the collection</Link></div></main>}

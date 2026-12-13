@@ -27,12 +27,12 @@ export interface SeedProductInput {
 }
 
 const STUDIO_IMAGES = {
-  tee: '/src/assets/images/studio_boxy_tee_1797155786450.jpg',
-  overshirt: '/src/assets/images/studio_twill_overshirt_1797155789268.jpg',
-  hoodie: '/src/assets/images/studio_terry_hoodie_1797155788397.jpg',
-  cargo: '/src/assets/images/studio_utility_cargo_1797155790063.jpg',
-  denim: '/src/assets/images/studio_selvedge_denim_1797155790555.jpg',
-  polo: '/src/assets/images/studio_textured_polo_1797155788668.jpg',
+  tee: '/images/studio_boxy_tee_1797155786450.jpg',
+  overshirt: '/images/studio_twill_overshirt_1797155789268.jpg',
+  hoodie: '/images/studio_terry_hoodie_1797155788397.jpg',
+  cargo: '/images/studio_utility_cargo_1797155790063.jpg',
+  denim: '/images/studio_selvedge_denim_1797155790555.jpg',
+  polo: '/images/studio_textured_polo_1797155788668.jpg',
 };
 
 const TOP_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];

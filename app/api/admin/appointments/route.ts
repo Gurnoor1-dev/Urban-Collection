@@ -1,0 +1,2 @@
+import { NextResponse } from 'next/server';import { desc } from 'drizzle-orm';import { db } from '@/db';import { appointments } from '@/db/schema';import { requireAdmin } from '@/lib/session';
+export async function GET(){try{await requireAdmin();return NextResponse.json({appointments:await db.select().from(appointments).orderBy(desc(appointments.createdAt)).limit(200)});}catch(e){return NextResponse.json({error:'Admin access required'},{status:e instanceof Error&&e.message==='UNAUTHORIZED'?401:403});}}
