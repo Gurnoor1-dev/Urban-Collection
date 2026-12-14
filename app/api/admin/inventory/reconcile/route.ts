@@ -3,6 +3,10 @@ import { requireAdmin } from '@/lib/session';
 import { getAuth } from '@/lib/auth';
 import { sameOrigin } from '@/lib/http';
 
+type AuthTokenClient = {
+  token: () => Promise<{ data?: { token?: string } }>;
+};
+
 export async function POST(req: NextRequest) {
   if (!sameOrigin(req)) {
     return NextResponse.json({ error: 'Invalid origin' }, { status: 403 });
@@ -18,7 +22,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const tokenResult = await getAuth().token() as { data?: { token?: string } };
+    const auth = getAuth() as AuthTokenClient;
+    const tokenResult = await auth.token();
     const token = tokenResult.data?.token;
     if (!token) {
       return NextResponse.json({ error: 'Could not issue an admin session token.' }, { status: 401 });
