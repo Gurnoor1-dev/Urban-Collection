@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const tokenResult = await getAuth().token();
+    const tokenResult = await getAuth().token() as { data?: { token?: string } };
     const token = tokenResult.data?.token;
     if (!token) {
       return NextResponse.json({ error: 'Could not issue an admin session token.' }, { status: 401 });
