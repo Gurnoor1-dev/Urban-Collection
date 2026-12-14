@@ -1,10 +1,10 @@
 import { eq } from 'drizzle-orm';
-import { auth } from './auth';
+import { getAuth } from './auth';
 import { db } from '@/db';
 import { profiles } from '@/db/schema';
 
 export async function getCurrentUser() {
-  const { data: session } = await auth.getSession();
+  const { data: session } = await getAuth().getSession();
   if (!session?.user) return null;
   const user = session.user;
   const email = user.email.toLowerCase();
