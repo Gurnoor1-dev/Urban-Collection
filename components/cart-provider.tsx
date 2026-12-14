@@ -1,6 +1,6 @@
 'use client';
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-export type CartItem = { productId: string; variantId: string; name: string; imageUrl: string; priceInr: number; sku: string; colorName: string; size: string; quantity: number; stockCount: number };
+export type CartItem = { productId: string; slug?: string; variantId: string; name: string; imageUrl: string; priceInr: number; sku: string; colorName: string; size: string; quantity: number; stockCount: number };
 type CartContextValue = { items: CartItem[]; count: number; subtotal: number; add: (item: Omit<CartItem,'quantity'>) => void; setQuantity: (variantId: string, quantity: number) => void; remove: (variantId: string) => void; clear: () => void };
 const CartContext = createContext<CartContextValue | null>(null);
 export function CartProvider({ children }: { children: React.ReactNode }) {
