@@ -1,4 +1,4 @@
-import { NextRequest, NextFetchEvent } from 'next/server';
+import { NextRequest } from 'next/server';
 import { getAuth } from '@/lib/auth';
 
 const authOptions = {
@@ -22,8 +22,8 @@ const authOptions = {
   ],
 };
 
-export default function proxy(request: NextRequest, event: NextFetchEvent) {
-  return getAuth().middleware(authOptions)(request, event);
+export default function proxy(request: NextRequest) {
+  return getAuth().middleware(authOptions)(request);
 }
 
 export const config = {
